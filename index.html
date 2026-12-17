@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review the cost of a drawing revision before approving a manufacturing quote. Interactive example with synthetic data.">
+  <title>Quote Revision Lab</title>
+  <link rel="stylesheet" href="sheet.css">
+  <script src="quote.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="page toolbar">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <path fill="#0a7463" d="M1 30 14 7H39L26 30Z"/>
+          <path stroke="white" fill="none" stroke-width="2.5" d="M10 24 16 13H30L24 24Z"/>
+          <path fill="#183043" d="M2 33H28L39 14V21L30 37H2Z"/>
+        </svg>
+        Quote Revision Lab
+      </div>
+      <span class="demo">Synthetic order</span>
+      <button type="button" id="reset">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M3 2v6h6M3 8a7 7 0 1 1 .6 6"/>
+        </svg>
+        Reset demo
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="intro">
+      <div>
+        <h1>Mounting plate <span>Rev A → B</span></h1>
+        <p id="summary">A wider plate and two extra holes change the price of this order.</p>
+      </div>
+      <div class="difference">
+        <span>Order change</span>
+        <strong id="delta"></strong>
+      </div>
+    </div>
+    <noscript>Please enable JavaScript to compare the two drawings.</noscript>
+    <div class="work">
+      <section class="blueprint" data-view="overlay" data-focus="all" aria-labelledby="drawing-heading">
+        <div class="viewbar">
+          <h2 id="drawing-heading">MP-204</h2>
+          <div role="group" aria-label="Drawing view" class="views">
+            <button data-view="a" aria-pressed="false">Rev A</button>
+            <button data-view="b" aria-pressed="false">Rev B</button>
+            <button data-view="overlay" aria-pressed="true">Compare</button>
+          </div>
+        </div>
+        <figure>
+          <svg viewBox="0 0 600 342" class="drawing" role="img" aria-labelledby="drawing-description">
+            <title id="drawing-description">Mounting plate MP-204</title>
+            <defs>
+              <pattern id="small-grid" patternUnits="userSpaceOnUse" width="12" height="12">
+                <path d="M0 12V0H12" fill="none" stroke="#234357" stroke-width=".8"/>
+              </pattern>
+              <pattern id="grid" patternUnits="userSpaceOnUse" width="60" height="60">
+                <rect width="60" height="60" fill="url(#small-grid)"/>
+                <path d="M0 60V0H60" fill="none" stroke="#315366" stroke-width="1.2"/>
+              </pattern>
+              <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5">
+                <path d="M-1 1 1-1M0 5 5 0M4 6 6 4" fill="none" stroke="#fccc78" stroke-width=".8" opacity=".67"/>
+              </pattern>
+              <g id="bore">
+                <ellipse rx="13" ry="9.2" stroke="currentColor" stroke-width="2" fill="#0a2334"/>
+                <path d="M-12 3Q0-7 12 3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M-19 0h38M0-15v30" fill="none" stroke="currentColor" stroke-width=".9" opacity=".88"/>
+              </g>
+              <g id="removed">
+                <ellipse rx="13" ry="9.2" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1.8" fill="none"/>
+              </g>
+              <g id="cross" stroke="#799dac" stroke-width="1.4"><path d="M-7 0H7M0-7V7"/></g>
+              <g id="left-holes">
+                <use href="#bore" x="140.6" y="96.4"/>
+                <use href="#bore" x="91.7" y="205.6"/>
+              </g>
+            </defs>
+            <rect width="600" height="342" fill="url(#grid)"/>
+            <use href="#cross" x="18" y="17"/><use href="#cross" x="582" y="17"/>
+            <use href="#cross" x="18" y="324"/><use href="#cross" x="582" y="324"/>
+
+            <g fill="none" stroke="#91b5be" stroke-width="1.3">
+              <path d="M108 67V20M33 235V64M543 67V20" class="show-b"/>
+              <path d="M108 67V20M456 67V20" class="show-a"/>
+              <path d="M108 67H65M33 235H8M67 75 12 228"/>
+              <path fill="#c5e9ed" d="m68 69-8 11 7 2ZM10 234l8-11-7-2Z"/>
+            </g>
+            <text x="37" y="151" fill="#d0eef0" transform="rotate(-70 37 151)">80</text>
+            <g class="show-b width">
+              <path d="M108 31H543" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="m108 31 12-4v8ZM543 31l-12-4v8Z" fill="currentColor"/>
+              <rect width="98" height="26" x="276" y="18" fill="#0c293b"/>
+              <text fill="currentColor" x="325" y="37">150 mm</text>
+            </g>
+            <g class="show-a">
+              <path d="M108 31H456" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="m108 31 12-4v8ZM456 31l-12-4v8Z" fill="currentColor"/>
+              <rect width="98" height="26" x="233" y="18" fill="#0c293b"/>
+              <text fill="currentColor" x="282" y="37">120 mm</text>
+            </g>
+
+            <g stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <g class="show-b">
+                <path d="M33 235v21h435l75-168V67" fill="#0b2637"/>
+                <path d="M33 235h435v21H33Z" fill="#1b5262"/>
+                <path class="face" d="M108 67H543L468 235H33Z"/>
+              </g>
+              <g class="show-a">
+                <path d="M33 235v21h348l75-168V67" fill="#0b2637"/>
+                <path d="M33 235h348v21H33Z" fill="#1b5262"/>
+                <path class="face" d="M108 67H456L381 235H33Z"/>
+              </g>
+              <g class="compare-only width">
+                <path d="m456 67 87 0-75 168h-87Z" fill="url(#hatch)"/>
+                <path d="M381 235H468V256H381" fill="#704c26"/>
+                <path d="M456 67 381 235v21" fill="none" stroke="#c3d1d9" stroke-dasharray="6 5"/>
+              </g>
+            </g>
+            <use href="#left-holes"/>
+            <g class="show-a">
+              <use href="#bore" x="396.4" y="96.4"/>
+              <use href="#bore" x="347.5" y="205.6"/>
+            </g>
+            <g class="compare-only" color="#c3d1d9">
+              <use href="#removed" x="396.4" y="96.4"/>
+              <use href="#removed" x="347.5" y="205.6"/>
+            </g>
+            <g class="show-b drilling">
+              <use href="#bore" x="483.4" y="96.4"/>
+              <use href="#bore" x="434.5" y="205.6"/>
+              <use href="#bore" x="312.3" y="96.4"/>
+              <use href="#bore" x="263.5" y="205.6"/>
+            </g>
+            <path class="show-b axis" d="M56 151H520M335 49 241 262"/>
+            <path class="show-a axis" d="M56 151H432M291 49 197 262"/>
+            <g class="drilling">
+              <path d="M92 206 133 298H162" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              <text x="220" y="304" class="show-b" fill="currentColor">6 × Ø8</text>
+              <text x="220" y="304" class="show-a" fill="currentColor">4 × Ø8</text>
+            </g>
+            <g class="compare-only width">
+              <path d="M381 263v40m87-40v40m-87-15h87" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <path d="m381 288 10-4v8Zm87 0-10-4v8Z" fill="currentColor"/>
+              <text x="425" y="316" fill="currentColor">+30</text>
+            </g>
+          </svg>
+          <figcaption>
+            <span id="legend"></span>
+            <span>mm · NTS</span>
+          </figcaption>
+        </figure>
+        <div class="annotation">
+          <h3 id="note-heading"></h3>
+          <p id="note"></p>
+        </div>
+      </section>
+
+      <section class="estimate" aria-labelledby="estimate-heading">
+        <div class="order">
+          <h2 id="estimate-heading">Quote Q-1048</h2>
+          <label for="quantity">Rev B qty</label>
+          <select id="quantity" aria-label="Revision B order quantity"></select>
+        </div>
+        <p class="guide">Select a line to trace its cost. Amounts in amber show the change for the entire order. Check each changed line to approve.</p>
+        <div class="headings" aria-hidden="true">
+          <span>Cost per plate</span><span>Rev A</span><span>Rev B</span><span>Review</span>
+        </div>
+        <div id="lines"></div>
+        <div id="totals">
+          <div><span>Unit price</span><span id="unit-a"></span><strong id="unit-b"></strong></div>
+          <div class="batch"><span>Batch total</span><span id="total-a"></span><strong id="total-b"></strong></div>
+        </div>
+        <div class="approval">
+          <div role="status"><strong id="progress"></strong><span id="message"></span></div>
+          <button id="approve" disabled>Approve Rev B</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="history" aria-labelledby="history-heading">
+      <h2 id="history-heading">Approval history</h2>
+      <ol id="history"></ol>
+    </section>
+    <footer>Fictional order · All prices in USD · Changes stay in this tab until reset or reload.</footer>
+  </main>
+</body>
+</html>
