@@ -9,9 +9,9 @@
   <a href="./tests/quote.test.js">Tests</a>
 </p>
 
-A shop has approved **$900 for 50 mounting plates**. A new drawing makes each plate 30 mm wider and adds two holes. Which costs should change, and what evidence should the estimator keep?
+A drawing revision can change material and machining costs after a quote has been approved. This model traces each cost difference to the drawing, rate and quantity behind it. A revision requires a fresh review while preserving the original approval.
 
-This interactive example connects a drawing comparison to a quote, line-by-line review and downloadable approval records. It uses one fictional order and runs entirely in the browser.
+The interactive model runs in the browser with a fictional order and downloadable approval records.
 
 [![Revised plate dimensions and an itemized estimate for 50 units](./assets/preview.png)](https://luissalve.github.io/quote-revision-lab/)
 
