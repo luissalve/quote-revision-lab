@@ -1,4 +1,4 @@
-<img src="./assets/cover.png" width="100%" alt="Quote Revision Lab">
+<a href="https://luissalve.github.io/quote-revision-lab/"><img src="./assets/cover.png" width="100%" alt="Quote Revision Lab"></a>
 
 <h1 align="center">Quote Revision Lab</h1>
 
